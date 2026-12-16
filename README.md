@@ -7,7 +7,7 @@ Projet IA / Machine Learning — IPSSI.
 ## Structure
 
 ```
-projet-airbnb/
+prediction-prix-airbnb/
 ├── data/
 │   ├── raw/              ← datasets bruts (ex. listings.csv d'Inside Airbnb)
 │   └── processed/        ← données nettoyées (générées par le notebook 02)
@@ -15,7 +15,7 @@ projet-airbnb/
 │   ├── 01_exploration.ipynb     analyse exploratoire
 │   ├── 02_preprocessing.ipynb   nettoyage + création de variables
 │   └── 03_modelisation.ipynb    comparaison des modèles, évaluation, sauvegarde
-├── models/               ← model.joblib + metadata.json (générés par le notebook 03)
+├── models/               ← modèle entraîné (généré par le notebook 03)
 ├── app/
 │   └── app.py            ← application Streamlit (front)
 ├── slides/               ← support de présentation
@@ -27,6 +27,8 @@ projet-airbnb/
 Python 3.10 ou plus récent.
 
 ```bash
+git clone https://github.com/Akram-amokrane/prediction-prix-airbnb.git
+cd prediction-prix-airbnb
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -42,7 +44,7 @@ Les fichiers de `data/` ne sont pas versionnés (trop lourds pour GitHub), voir 
 ## Utilisation
 
 1. Ouvrir les notebooks avec le kernel **Python (projet-airbnb)** et les exécuter dans l'ordre : `01` → `02` → `03`.
-2. Le notebook 03 crée `models/model.joblib` et `models/metadata.json`.
+2. Le notebook 03 sauvegarde le modèle entraîné dans `models/`.
 3. Lancer l'application depuis la racine du projet :
 
 ```bash
