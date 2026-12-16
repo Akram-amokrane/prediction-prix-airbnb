@@ -1,0 +1,19 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Datasets : souvent trop lourds pour GitHub (limite 100 Mo par fichier).
+# Si votre dataset fait moins de ~50 Mo et que vous voulez le versionner,
+# supprimez les lignes ci-dessous.
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Le modèle (models/) est VERSIONNÉ volontairement : l'app doit pouvoir tourner
+# sans réentraîner. Vérifiez juste qu'il reste sous 100 Mo.
