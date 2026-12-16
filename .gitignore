@@ -14,6 +14,7 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+!data/processed/listings_clean.csv
 
 # Le modèle (models/) est VERSIONNÉ volontairement : l'app doit pouvoir tourner
 # sans réentraîner. Vérifiez juste qu'il reste sous 100 Mo.
