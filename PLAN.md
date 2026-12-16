@@ -64,28 +64,28 @@
 
 ### Phase 1 — Base commune · **Akram (démarre seul, bloque les autres)**
 
-- [ ] Ajouter Yasser et Mohamed comme collaborateurs du repo GitHub
-- [ ] Partager les 4 fichiers de données avec l'équipe
-- [ ] `01_exploration.ipynb` : analyse des 4 villes (prix, valeurs manquantes, graphiques des points clés ci-dessus)
-- [ ] `02_preprocessing.ipynb` : données nettoyées **avec toutes les nouvelles variables**, pour que tout le monde entraîne ses modèles sur la même version complète dès le départ
+- [x] Ajouter Yasser et Mohamed comme collaborateurs du repo GitHub
+- [x] Partager les 4 fichiers de données avec l'équipe
+- [x] `01_exploration.ipynb` : analyse des 4 villes (prix, valeurs manquantes, graphiques des points clés ci-dessus)
+- [x] `02_preprocessing.ipynb` : données nettoyées **avec toutes les nouvelles variables**, pour que tout le monde entraîne ses modèles sur la même version complète dès le départ
   - Nettoyage :
-    - [ ] fusionner les 4 fichiers et ajouter une colonne `city`
-    - [ ] convertir le prix en nombre et retirer les annonces sans prix
-    - [ ] traiter les prix extrêmes (seuil par ville, appliqué au train uniquement)
-    - [ ] supprimer les colonnes vides, les colonnes de fuite, les identifiants, les URL et les noms
-    - [ ] convertir les colonnes `t`/`f` en 1/0
+    - [x] fusionner les 4 fichiers et ajouter une colonne `city`
+    - [x] convertir le prix en nombre et retirer les annonces sans prix
+    - [x] traiter les prix extrêmes (seuil par ville, appliqué au train uniquement)
+    - [x] supprimer les colonnes vides, les colonnes de fuite, les identifiants, les URL et les noms
+    - [x] convertir les colonnes `t`/`f` en 1/0
   - Création de variables :
-    - [ ] `bathrooms` (depuis `bathrooms_text`) et salle de bain partagée oui/non
-    - [ ] `n_amenities` et une colonne par équipement important (clim, parking, piscine, ascenseur, lave-vaisselle, vue…)
-    - [ ] `has_reviews` (l'annonce a-t-elle des avis ?)
-    - [ ] distance au centre de la ville
-    - [ ] catégorie de `license`
-    - [ ] indicateur « location au mois » (`minimum_nights` ≥ 28)
-    - [ ] regroupement des 87 modalités de `property_type`
-  - [ ] Sauvegarder `data/processed/listings_clean.csv`
-- [ ] `src/commun.py` : `charger_donnees()`, `decouper()`, `evaluer()`, `enregistrer_score()`, et les fonctions de création de variables (l'app les réutilisera en phase 4)
-- [ ] Baseline : prix médian par ville, premier score dans `scores.csv` (le score minimum à battre)
-- [ ] Mettre à jour le README (section Données : les 4 villes)
+    - [x] `bathrooms` (depuis `bathrooms_text`) et salle de bain partagée oui/non
+    - [x] `n_amenities` et une colonne par équipement important (clim, parking, piscine, ascenseur, lave-vaisselle, vue…)
+    - [x] `has_reviews` (l'annonce a-t-elle des avis ?)
+    - [x] distance au centre de la ville
+    - [x] catégorie de `license`
+    - [x] indicateur « location au mois » (`minimum_nights` ≥ 28)
+    - [x] regroupement des 87 modalités de `property_type`
+  - [x] Sauvegarder `data/processed/listings_clean.csv`
+- [x] `src/commun.py` : `charger_donnees()`, `decouper()`, `evaluer()`, `enregistrer_score()`, et les fonctions de création de variables (l'app les réutilisera en phase 4)
+- [x] Baseline : prix médian par ville, premier score dans `scores.csv` (le score minimum à battre)
+- [x] Mettre à jour le README (section Données : les 4 villes)
 - [ ] Fusionner dans `main` et **prévenir l'équipe**
 
 **En attendant**, Yasser et Mohamed préparent leur partie (voir ci-dessous) sans toucher aux données.
