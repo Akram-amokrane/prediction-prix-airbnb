@@ -8,14 +8,19 @@ Projet IA / Machine Learning — IPSSI.
 
 ```
 prediction-prix-airbnb/
+├── PLAN.md               ← plan de travail et répartition des tâches
 ├── data/
-│   ├── raw/              ← datasets bruts (ex. listings.csv d'Inside Airbnb)
-│   └── processed/        ← données nettoyées (générées par le notebook 02)
+│   ├── raw/              ← les 4 fichiers bruts Inside Airbnb (pas sur GitHub)
+│   └── processed/        ← listings_clean.csv, les données nettoyées (sur GitHub)
 ├── notebooks/
-│   ├── 01_exploration.ipynb     analyse exploratoire
-│   ├── 02_preprocessing.ipynb   nettoyage + création de variables
-│   └── 03_modelisation.ipynb    comparaison des modèles, évaluation, sauvegarde
-├── models/               ← modèle entraîné (généré par le notebook 03)
+│   ├── 01_exploration.ipynb        analyse des données
+│   ├── 02_preprocessing.ipynb      nettoyage + création de variables
+│   └── 03_modeles_lineaires.ipynb  score de référence + modèles linéaires
+├── src/
+│   └── commun.py         ← fonctions communes : données, découpage, scores
+├── resultats/
+│   └── scores.csv        ← tableau des scores de tous les modèles
+├── models/               ← modèle final entraîné
 ├── app/
 │   └── app.py            ← application Streamlit (front)
 ├── slides/               ← support de présentation
@@ -35,17 +40,38 @@ pip install -r requirements.txt
 python -m ipykernel install --user --name projet-airbnb --display-name "Python (projet-airbnb)"
 ```
 
+Sur Mac, XGBoost et LightGBM ont besoin d'une bibliothèque en plus :
+
+```bash
+brew install libomp
+```
+
 ## Données
 
-Les notebooks attendent le format [Inside Airbnb](https://insideairbnb.com/get-the-data/) : choisir une ville, télécharger `listings.csv.gz` (version détaillée), le décompresser et placer `listings.csv` dans `data/raw/`.
+Les données viennent d'[Inside Airbnb](https://insideairbnb.com/get-the-data/) (relevés de septembre 2026) pour 4 villes : Paris, Lyon, Bordeaux et le Pays basque.
 
-Les fichiers de `data/` ne sont pas versionnés (trop lourds pour GitHub), voir `.gitignore`.
+- **Données nettoyées** : `data/processed/listings_clean.csv` est dans le repo (64 686 annonces, 45 variables + le prix). C'est le fichier à utiliser pour entraîner les modèles.
+- **Données brutes** : les 4 fichiers `listings <ville>.csv.gz` ne sont pas sur GitHub (trop lourds). Ils servent seulement à relancer les notebooks 01 et 02, et se placent dans `data/raw/`.
 
 ## Utilisation
 
-1. Ouvrir les notebooks avec le kernel **Python (projet-airbnb)** et les exécuter dans l'ordre : `01` → `02` → `03`.
-2. Le notebook 03 sauvegarde le modèle entraîné dans `models/`.
-3. Lancer l'application depuis la racine du projet :
+Ouvrir les notebooks avec le kernel **Python (projet-airbnb)**.
+
+Pour entraîner un modèle, tout le monde utilise les mêmes fonctions, pour que les scores soient comparables :
+
+```python
+from src.commun import charger_donnees, decouper, valider, enregistrer_score
+
+df = charger_donnees()
+X_train, X_test, y_train, y_test = decouper(df)
+
+scores = valider(mon_modele, X_train, y_train)   # validation croisée sur le train
+enregistrer_score("Nom du modèle", "Prénom", scores, parametres="...")
+```
+
+Le notebook `03_modeles_lineaires.ipynb` montre un exemple complet. Le jeu de test (`X_test`, `y_test`) ne sert qu'à la fin du projet.
+
+Lancer l'application depuis la racine du projet :
 
 ```bash
 streamlit run app/app.py

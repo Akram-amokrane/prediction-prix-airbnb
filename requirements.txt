@@ -11,6 +11,13 @@ seaborn==0.13.2
 scikit-learn==1.9.1
 joblib==1.6.0
 
+# Boosting et réglage des hyperparamètres
+# (sur Mac, XGBoost et LightGBM ont besoin de : brew install libomp)
+xgboost==3.2.0
+lightgbm==4.7.0
+catboost==1.2.10
+optuna==5.1.0
+
 # Application (front)
 streamlit==1.68.0
 

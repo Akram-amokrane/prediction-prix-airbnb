@@ -108,3 +108,97 @@ def type_licence(serie):
 def regrouper_rares(serie, valeurs_gardees):
     """Garde les valeurs de la liste et remplace toutes les autres par "Other"."""
     return serie.where(serie.isin(valeurs_gardees), "Other")
+
+
+# ---------------------------------------------------------------------------
+# Fonctions communes pour les modèles : mêmes données, même découpage,
+# même façon de calculer les scores pour toute l'équipe.
+# ---------------------------------------------------------------------------
+
+from datetime import datetime
+from pathlib import Path
+
+from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+from sklearn.model_selection import KFold, cross_validate, train_test_split
+
+ROOT = Path(__file__).resolve().parents[1]
+FICHIER_DONNEES = ROOT / "data" / "processed" / "listings_clean.csv"
+FICHIER_SCORES = ROOT / "resultats" / "scores.csv"
+
+CIBLE = "price"
+GRAINE = 42   # le même hasard pour tout le monde (random_state)
+
+
+def charger_donnees():
+    """Lit le fichier nettoyé créé par le notebook 02."""
+    return pd.read_csv(FICHIER_DONNEES)
+
+
+def decouper(df, enlever_extremes=True):
+    """
+    Sépare les données en train (80 %) et test (20 %).
+
+    - Le découpage est toujours le même (GRAINE = 42).
+    - Chaque ville garde la même proportion dans le train et dans le test (stratify).
+    - Les prix extrêmes sont enlevés du TRAIN seulement : dans chaque ville, on enlève
+      le 1 % le moins cher et le 1 % le plus cher. Le test n'est pas touché.
+
+    Renvoie : X_train, X_test, y_train, y_test
+    """
+    train, test = train_test_split(df, test_size=0.2, random_state=GRAINE, stratify=df["city"])
+
+    if enlever_extremes:
+        bas = train.groupby("city")[CIBLE].transform(lambda p: p.quantile(0.01))
+        haut = train.groupby("city")[CIBLE].transform(lambda p: p.quantile(0.99))
+        train = train[(train[CIBLE] >= bas) & (train[CIBLE] <= haut)]
+
+    return train.drop(columns=CIBLE), test.drop(columns=CIBLE), train[CIBLE], test[CIBLE]
+
+
+def evaluer(y_vrai, y_pred):
+    """Calcule les 3 scores (en euros pour MAE et RMSE)."""
+    return {
+        "mae": round(float(mean_absolute_error(y_vrai, y_pred)), 2),
+        "rmse": round(float(root_mean_squared_error(y_vrai, y_pred)), 2),
+        "r2": round(float(r2_score(y_vrai, y_pred)), 4),
+    }
+
+
+def valider(modele, X_train, y_train):
+    """
+    Validation croisée en 5 parties sur le train (le test n'est jamais utilisé ici).
+    Renvoie la moyenne des 3 scores : c'est ce qu'on compare entre les modèles.
+    """
+    plis = KFold(n_splits=5, shuffle=True, random_state=GRAINE)
+    cv = cross_validate(
+        modele, X_train, y_train, cv=plis,
+        scoring={"mae": "neg_mean_absolute_error", "rmse": "neg_root_mean_squared_error", "r2": "r2"},
+    )
+    return {
+        "mae": round(float(-cv["test_mae"].mean()), 2),
+        "rmse": round(float(-cv["test_rmse"].mean()), 2),
+        "r2": round(float(cv["test_r2"].mean()), 4),
+    }
+
+
+def enregistrer_score(modele, auteur, scores, parametres="", evaluation="cv"):
+    """
+    Ajoute une ligne dans resultats/scores.csv.
+
+    modele      : nom du modèle, ex. "Random Forest"
+    auteur      : "Akram", "Yasser" ou "Mohamed"
+    scores      : le dictionnaire renvoyé par valider() ou evaluer()
+    parametres  : les réglages importants, ex. "n_estimators=300, max_depth=20"
+    evaluation  : "cv" (validation croisée sur le train) ou "test" (finale seulement)
+    """
+    ligne = pd.DataFrame([{
+        "date": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "auteur": auteur,
+        "modele": modele,
+        "parametres": parametres,
+        "evaluation": evaluation,
+        **scores,
+    }])
+    FICHIER_SCORES.parent.mkdir(exist_ok=True)
+    ligne.to_csv(FICHIER_SCORES, mode="a", index=False, header=not FICHIER_SCORES.exists())
+    return pd.read_csv(FICHIER_SCORES).sort_values("mae")
