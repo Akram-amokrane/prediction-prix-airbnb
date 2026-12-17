@@ -164,14 +164,17 @@ def evaluer(y_vrai, y_pred):
     }
 
 
-def valider(modele, X_train, y_train):
+def valider(modele, X_train, y_train, n_jobs=None):
     """
     Validation croisée en 5 parties sur le train (le test n'est jamais utilisé ici).
     Renvoie la moyenne des 3 scores : c'est ce qu'on compare entre les modèles.
+
+    n_jobs=5 entraîne les 5 parties en même temps (plus rapide pour les modèles lents).
+    Les scores sont exactement les mêmes.
     """
     plis = KFold(n_splits=5, shuffle=True, random_state=GRAINE)
     cv = cross_validate(
-        modele, X_train, y_train, cv=plis,
+        modele, X_train, y_train, cv=plis, n_jobs=n_jobs,
         scoring={"mae": "neg_mean_absolute_error", "rmse": "neg_root_mean_squared_error", "r2": "r2"},
     )
     return {
