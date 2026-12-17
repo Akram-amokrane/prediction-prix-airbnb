@@ -1,0 +1,5 @@
+# Seulement pour RECRÉER le fichier des photos (python -m src.photos ...).
+# Pas nécessaire pour utiliser les photos dans un modèle.
+torch==2.15.0
+open_clip_torch==4.3.0
+pillow
