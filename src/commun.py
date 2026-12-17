@@ -252,5 +252,17 @@ def enregistrer_score(modele, auteur, scores, parametres="", evaluation="cv"):
         **scores,
     }])
     FICHIER_SCORES.parent.mkdir(exist_ok=True)
-    ligne.to_csv(FICHIER_SCORES, mode="a", index=False, header=not FICHIER_SCORES.exists())
-    return pd.read_csv(FICHIER_SCORES).sort_values("mae")
+
+    if FICHIER_SCORES.exists():
+        tableau = pd.read_csv(FICHIER_SCORES, keep_default_na=False)
+        # Si on relance le même essai, on remplace l'ancienne ligne au lieu d'en ajouter une
+        meme = (
+            (tableau["auteur"] == auteur) & (tableau["modele"] == modele)
+            & (tableau["parametres"] == parametres) & (tableau["evaluation"] == evaluation)
+        )
+        tableau = pd.concat([tableau[~meme], ligne], ignore_index=True)
+    else:
+        tableau = ligne
+
+    tableau.to_csv(FICHIER_SCORES, index=False)
+    return tableau.sort_values("mae").reset_index(drop=True)
