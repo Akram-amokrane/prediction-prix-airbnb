@@ -1,3 +1,8 @@
 date,auteur,modele,parametres,evaluation,mae,rmse,r2
-2026-12-16 17:44,Akram,Baseline : médiane globale,,cv,138.69,234.13,-0.1006
-2026-12-16 17:44,Akram,Baseline : médiane par ville,,cv,130.03,224.12,-0.0085
+2026-12-17 10:17,Akram,Baseline : médiane globale,,cv,138.69,234.13,-0.1006
+2026-12-17 10:17,Akram,Baseline : médiane par ville,,cv,130.03,224.12,-0.0085
+2026-12-17 10:27,Akram,Linear Regression,"log du prix, variables étalées en log",cv,74.03,139.69,0.6083
+2026-12-17 10:27,Akram,Ridge,"alpha=0.01, log du prix",cv,74.04,139.69,0.6082
+2026-12-17 10:27,Akram,Lasso,"alpha=0.0003, log du prix",cv,74.28,140.17,0.6056
+2026-12-17 10:27,Akram,ElasticNet,"alpha=0.0003, l1_ratio=0.2, log du prix",cv,74.14,139.92,0.6069
+2026-12-17 10:27,Akram,KNN,"k=15, p=1, weights=distance, poids x2 taille+lieu, log du prix",cv,73.21,137.49,0.6204
