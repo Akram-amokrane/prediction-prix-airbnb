@@ -1,3 +1,16 @@
 date,auteur,modele,parametres,evaluation,mae,rmse,r2
 2026-12-16 17:44,Akram,Baseline : médiane globale,,cv,138.69,234.13,-0.1006
 2026-12-16 17:44,Akram,Baseline : médiane par ville,,cv,130.03,224.12,-0.0085
+2026-12-17 09:46,Yasser,Arbre limité avec historique,"max_depth=12, min_samples_leaf=10, random_state=42, train=mars+juin+septembre 2026, validation=septembre, historique par id",cv_historique,81.96,144.38,0.5814
+2026-12-17 09:47,Yasser,Random Forest 5,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.4, random_state=42, cible=log1p, base=2026-09",cv,68.16,129.38,0.6639
+2026-12-17 09:47,Yasser,Random Forest 1,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,69.25,132.24,0.6489
+2026-12-17 09:47,Yasser,Random Forest 4,"n_estimators=64, max_depth=18, min_samples_leaf=8, max_features=0.4, random_state=42, cible=log1p, base=2026-09",cv,69.38,132.57,0.6471
+2026-12-17 09:47,Yasser,Random Forest 2,"n_estimators=64, max_depth=18, min_samples_leaf=3, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,69.69,133.58,0.6417
+2026-12-17 09:47,Yasser,Extra Trees 5,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.4, random_state=42, cible=log1p, base=2026-09",cv,70.55,133.03,0.6446
+2026-12-17 09:47,Yasser,Random Forest 3,"n_estimators=64, max_depth=30, min_samples_leaf=8, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,70.95,136.61,0.6253
+2026-12-17 09:47,Yasser,Extra Trees 4,"n_estimators=64, max_depth=18, min_samples_leaf=8, max_features=0.4, random_state=42, cible=log1p, base=2026-09",cv,72.55,137.83,0.6186
+2026-12-17 09:47,Yasser,Extra Trees 1,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,73.48,139.49,0.6093
+2026-12-17 09:47,Yasser,Extra Trees 2,"n_estimators=64, max_depth=18, min_samples_leaf=3, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,74.41,141.82,0.5962
+2026-12-17 09:47,Yasser,Extra Trees 3,"n_estimators=64, max_depth=30, min_samples_leaf=8, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,74.82,143.86,0.5845
+2026-12-17 09:47,Yasser,Arbre limité,"max_depth=12, min_samples_leaf=10, max_features=None, random_state=42, cible=prix, base=2026-09",cv,83.47,145.51,0.5748
+2026-12-17 09:47,Yasser,Arbre libre,"max_depth=None, min_samples_leaf=1, max_features=None, random_state=42, cible=prix, base=2026-09",cv,101.62,182.53,0.3308
