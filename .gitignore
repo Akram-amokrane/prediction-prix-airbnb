@@ -16,6 +16,7 @@ data/processed/*
 !data/processed/.gitkeep
 !data/processed/listings_clean.csv
 !data/processed/listings_texte.csv.gz
+!data/processed/listings_photos.npz
 
 # Le modèle (models/) est VERSIONNÉ volontairement : l'app doit pouvoir tourner
 # sans réentraîner. Vérifiez juste qu'il reste sous 100 Mo.
