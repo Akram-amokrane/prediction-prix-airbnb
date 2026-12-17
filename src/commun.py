@@ -110,6 +110,44 @@ def regrouper_rares(serie, valeurs_gardees):
     return serie.where(serie.isin(valeurs_gardees), "Other")
 
 
+# --- Le texte des annonces et la liste complète des équipements -------------------
+
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+
+COLONNES_TEXTE = ["texte", "equipements"]
+
+
+def assembler_texte(titre, description):
+    """Colle le titre et la description d'une annonce en un seul texte."""
+    return titre.fillna("") + " . " + description.fillna("")
+
+
+def liste_equipements(texte):
+    """Transforme le texte '["Wifi", "Kitchen"]' en liste ['wifi', 'kitchen']."""
+    return [e.lower() for e in json.loads(texte)]
+
+
+def vectoriseur_texte(nb_mots=3000):
+    """
+    Transforme la colonne `texte` en colonnes de nombres (TF-IDF).
+
+    On garde les `nb_mots` mots (ou paires de mots) les plus fréquents. Pour chaque annonce,
+    un mot a un nombre plus grand s'il est présent dans l'annonce et rare dans les autres.
+    À mettre dans un ColumnTransformer :  ("texte", vectoriseur_texte(), "texte")
+    """
+    return TfidfVectorizer(max_features=nb_mots, min_df=20, ngram_range=(1, 2), sublinear_tf=True)
+
+
+def vectoriseur_equipements(nb_equipements=150):
+    """
+    Transforme la colonne `equipements` en colonnes 0/1 : une par équipement,
+    pour les `nb_equipements` équipements les plus fréquents.
+    À mettre dans un ColumnTransformer :  ("equipements", vectoriseur_equipements(), "equipements")
+    """
+    return CountVectorizer(tokenizer=liste_equipements, lowercase=False, token_pattern=None,
+                           max_features=nb_equipements, binary=True)
+
+
 # ---------------------------------------------------------------------------
 # Fonctions communes pour les modèles : mêmes données, même découpage,
 # même façon de calculer les scores pour toute l'équipe.
@@ -123,15 +161,29 @@ from sklearn.model_selection import KFold, cross_validate, train_test_split
 
 ROOT = Path(__file__).resolve().parents[1]
 FICHIER_DONNEES = ROOT / "data" / "processed" / "listings_clean.csv"
+FICHIER_TEXTE = ROOT / "data" / "processed" / "listings_texte.csv.gz"
 FICHIER_SCORES = ROOT / "resultats" / "scores.csv"
 
 CIBLE = "price"
 GRAINE = 42   # le même hasard pour tout le monde (random_state)
 
 
-def charger_donnees():
-    """Lit le fichier nettoyé créé par le notebook 02."""
-    return pd.read_csv(FICHIER_DONNEES)
+def charger_donnees(avec_texte=False):
+    """
+    Lit le fichier nettoyé créé par le notebook 02.
+
+    avec_texte=True ajoute 2 colonnes de texte (voir COLONNES_TEXTE) :
+    - texte       : le titre + la description de l'annonce
+    - equipements : la liste complète des équipements
+    Ces colonnes ne sont pas des nombres : il faut les transformer avec
+    vectoriseur_texte() et vectoriseur_equipements() dans le pipeline.
+    """
+    df = pd.read_csv(FICHIER_DONNEES)
+    if avec_texte:
+        texte = pd.read_csv(FICHIER_TEXTE, keep_default_na=False)
+        assert len(texte) == len(df), "Les deux fichiers n'ont pas le même nombre de lignes : relancer le notebook 02."
+        df[COLONNES_TEXTE] = texte[COLONNES_TEXTE]
+    return df
 
 
 def decouper(df, enlever_extremes=True):
