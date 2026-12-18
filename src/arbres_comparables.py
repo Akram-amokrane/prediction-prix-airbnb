@@ -98,10 +98,12 @@ class VariablesArbres:
             if matrice is not None:
                 modele = Ridge(alpha=alpha, solver="lsqr", tol=1e-4).fit(matrice, log_prix)
                 modeles.append(modele)
-        return voisinages, modeles
+        # Bornes des prix vus à l'entraînement : un indice Ridge ne doit pas en sortir.
+        bornes = (log_prix.min(), log_prix.max())
+        return voisinages, modeles, bornes
 
     def _signaux(self, geo, texte, photo, estimateurs):
-        voisinages, modeles = estimateurs
+        voisinages, modeles, bornes = estimateurs
         resultat = []
         for poids, arbre, cibles in voisinages:
             dist, indices = arbre.query(geo * poids, k=min(32, len(cibles)))
@@ -109,7 +111,9 @@ class VariablesArbres:
                 poids_locaux = 1 / (.14 + dist[:, :n])
                 resultat.append(np.average(cibles[indices[:, :n]], weights=poids_locaux, axis=1))
             resultat.append(np.log1p(dist[:, -1]))
-        resultat.extend(m.predict(a) for m, a in zip(modeles, (texte, photo)))
+        # Ridge est linéaire : une valeur aberrante (ex. 33 chambres) peut donner un indice
+        # énorme, puis un prix absurde après l'exponentielle. On le ramène dans les bornes.
+        resultat.extend(np.clip(m.predict(a), *bornes) for m, a in zip(modeles, (texte, photo)))
         return np.column_stack(resultat).astype("float32")
 
     def fit_transform(self, x, y, groupes=None):
