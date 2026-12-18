@@ -15,6 +15,7 @@ prediction-prix-airbnb/
 ├── notebooks/
 │   ├── 01_exploration.ipynb        analyse des données
 │   ├── 02_preprocessing.ipynb      nettoyage + création de variables
+│   ├── 02b_photos.ipynb            photos des annonces : CLIP et score « logement cher »
 │   └── 03_modeles_lineaires.ipynb  score de référence + modèles linéaires
 ├── src/
 │   └── commun.py         ← fonctions communes : données, découpage, scores
@@ -51,6 +52,8 @@ brew install libomp
 Les données viennent d'[Inside Airbnb](https://insideairbnb.com/get-the-data/) (relevés de septembre 2026) pour 4 villes : Paris, Lyon, Bordeaux et le Pays basque.
 
 - **Données nettoyées** : `data/processed/listings_clean.csv` est dans le repo (64 686 annonces, 45 variables + le prix). C'est le fichier à utiliser pour entraîner les modèles.
+- **Texte des annonces** : `data/processed/listings_texte.csv.gz` contient le titre + la description et la liste complète des équipements. Pour les utiliser : `charger_donnees(avec_texte=True)`, puis `vectoriseur_texte()` et `vectoriseur_equipements()` dans le pipeline (voir `src/commun.py`).
+- **Photos des annonces** : `data/processed/listings_photos.npz` résume la photo principale de chaque annonce en 128 nombres (calculés avec CLIP). Pour les utiliser : `charger_donnees(avec_photos=True)`, puis `ScorePhoto()` dans le pipeline. Tout est expliqué dans `notebooks/02b_photos.ipynb`. Les photos elles-mêmes ne sont pas dans le repo.
 - **Données brutes** : les 4 fichiers `listings <ville>.csv.gz` ne sont pas sur GitHub (trop lourds). Ils servent seulement à relancer les notebooks 01 et 02, et se placent dans `data/raw/`.
 
 ## Utilisation

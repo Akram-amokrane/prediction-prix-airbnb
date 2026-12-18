@@ -110,6 +110,118 @@ def regrouper_rares(serie, valeurs_gardees):
     return serie.where(serie.isin(valeurs_gardees), "Other")
 
 
+# --- Le texte des annonces et la liste complète des équipements -------------------
+
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+
+COLONNES_TEXTE = ["texte", "equipements"]
+
+
+def assembler_texte(titre, description):
+    """Colle le titre et la description d'une annonce en un seul texte."""
+    return titre.fillna("") + " . " + description.fillna("")
+
+
+def liste_equipements(texte):
+    """Transforme le texte '["Wifi", "Kitchen"]' en liste ['wifi', 'kitchen']."""
+    return [e.lower() for e in json.loads(texte)]
+
+
+def vectoriseur_texte(nb_mots=3000):
+    """
+    Transforme la colonne `texte` en colonnes de nombres (TF-IDF).
+
+    On garde les `nb_mots` mots (ou paires de mots) les plus fréquents. Pour chaque annonce,
+    un mot a un nombre plus grand s'il est présent dans l'annonce et rare dans les autres.
+    À mettre dans un ColumnTransformer :  ("texte", vectoriseur_texte(), "texte")
+    """
+    return TfidfVectorizer(max_features=nb_mots, min_df=20, ngram_range=(1, 2), sublinear_tf=True)
+
+
+def vectoriseur_equipements(nb_equipements=150):
+    """
+    Transforme la colonne `equipements` en colonnes 0/1 : une par équipement,
+    pour les `nb_equipements` équipements les plus fréquents.
+    À mettre dans un ColumnTransformer :  ("equipements", vectoriseur_equipements(), "equipements")
+    """
+    return CountVectorizer(tokenizer=liste_equipements, lowercase=False, token_pattern=None,
+                           max_features=nb_equipements, binary=True)
+
+
+# --- Les photos des annonces ---------------------------------------------------------
+
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+NB_NOMBRES_PHOTO = 128
+COLONNES_PHOTOS = [f"photo_{i:03d}" for i in range(NB_NOMBRES_PHOTO)]
+
+
+class ScorePhoto(BaseEstimator, TransformerMixin):
+    """
+    Transforme les 128 colonnes d'une photo en UNE seule colonne : un score entre 0 et 1
+    qui dit si la photo ressemble à celle d'un logement cher.
+
+    Comment ça marche :
+    - Les logements « chers » sont les `part_chers` les plus chers du train (15 % par défaut,
+      ce qui correspond à peu près aux logements à plus de 400 € la nuit).
+    - Un classifieur (régression logistique) apprend à les reconnaître à partir de la photo.
+      `class_weight="balanced"` donne le même poids total aux logements chers et aux autres,
+      comme si on avait autant de photos des deux.
+    - Pas de fuite de données : pendant l'entraînement, le score d'une annonce est donné par un
+      classifieur qui n'a PAS vu cette annonce (on coupe le train en 5, comme une validation croisée).
+    - Une annonce sans photo reçoit le score moyen.
+
+    À mettre dans un ColumnTransformer :  ("photo", ScorePhoto(), COLONNES_PHOTOS)
+    """
+
+    def __init__(self, part_chers=0.15, C=0.02):
+        self.part_chers = part_chers
+        self.C = C
+
+    def _classifieur(self):
+        return make_pipeline(StandardScaler(),
+                             LogisticRegression(C=self.C, max_iter=300, class_weight="balanced"))
+
+    def _preparer(self, X, y):
+        X = np.asarray(X, dtype="float32")
+        y = np.asarray(y, dtype=float).ravel()
+        a_photo = ~np.isnan(X).any(axis=1)
+        cher = y > np.quantile(y, 1 - self.part_chers)
+        return X, cher, a_photo
+
+    def fit(self, X, y):
+        X, cher, a_photo = self._preparer(X, y)
+        self.classifieur_ = self._classifieur().fit(X[a_photo], cher[a_photo])
+        self.score_moyen_ = float(self.classifieur_.predict_proba(X[a_photo])[:, 1].mean())
+        return self
+
+    def fit_transform(self, X, y):
+        from sklearn.model_selection import KFold
+
+        self.fit(X, y)
+        X, cher, a_photo = self._preparer(X, y)
+        scores = np.full(len(X), self.score_moyen_)
+        lignes = np.flatnonzero(a_photo)
+        for apprendre, noter in KFold(5, shuffle=True, random_state=0).split(lignes):
+            modele = self._classifieur().fit(X[lignes[apprendre]], cher[lignes[apprendre]])
+            scores[lignes[noter]] = modele.predict_proba(X[lignes[noter]])[:, 1]
+        return scores.reshape(-1, 1)
+
+    def transform(self, X):
+        X = np.asarray(X, dtype="float32")
+        a_photo = ~np.isnan(X).any(axis=1)
+        scores = np.full(len(X), self.score_moyen_)
+        if a_photo.any():
+            scores[a_photo] = self.classifieur_.predict_proba(X[a_photo])[:, 1]
+        return scores.reshape(-1, 1)
+
+    def get_feature_names_out(self, input_features=None):
+        return np.array(["score_photo"])
+
+
 # ---------------------------------------------------------------------------
 # Fonctions communes pour les modèles : mêmes données, même découpage,
 # même façon de calculer les scores pour toute l'équipe.
@@ -123,15 +235,38 @@ from sklearn.model_selection import KFold, cross_validate, train_test_split
 
 ROOT = Path(__file__).resolve().parents[1]
 FICHIER_DONNEES = ROOT / "data" / "processed" / "listings_clean.csv"
+FICHIER_TEXTE = ROOT / "data" / "processed" / "listings_texte.csv.gz"
+FICHIER_PHOTOS = ROOT / "data" / "processed" / "listings_photos.npz"
 FICHIER_SCORES = ROOT / "resultats" / "scores.csv"
 
 CIBLE = "price"
 GRAINE = 42   # le même hasard pour tout le monde (random_state)
 
 
-def charger_donnees():
-    """Lit le fichier nettoyé créé par le notebook 02."""
-    return pd.read_csv(FICHIER_DONNEES)
+def charger_donnees(avec_texte=False, avec_photos=False):
+    """
+    Lit le fichier nettoyé créé par le notebook 02.
+
+    avec_texte=True ajoute 2 colonnes de texte (voir COLONNES_TEXTE) :
+    - texte       : le titre + la description de l'annonce
+    - equipements : la liste complète des équipements
+    Ces colonnes ne sont pas des nombres : il faut les transformer avec
+    vectoriseur_texte() et vectoriseur_equipements() dans le pipeline.
+
+    avec_photos=True ajoute 128 colonnes (voir COLONNES_PHOTOS) qui résument la photo
+    principale de l'annonce. Elles sont vides (NaN) si l'annonce n'a pas de photo.
+    À utiliser avec ScorePhoto() dans le pipeline, pas directement.
+    """
+    df = pd.read_csv(FICHIER_DONNEES)
+    if avec_texte:
+        texte = pd.read_csv(FICHIER_TEXTE, keep_default_na=False)
+        assert len(texte) == len(df), "Les deux fichiers n'ont pas le même nombre de lignes : relancer le notebook 02."
+        df[COLONNES_TEXTE] = texte[COLONNES_TEXTE]
+    if avec_photos:
+        z = np.load(FICHIER_PHOTOS)
+        photos = pd.DataFrame(z["photos"].astype("float32"), index=z["lignes"], columns=COLONNES_PHOTOS)
+        df = df.join(photos)   # les annonces sans photo restent vides
+    return df
 
 
 def decouper(df, enlever_extremes=True):
@@ -164,14 +299,17 @@ def evaluer(y_vrai, y_pred):
     }
 
 
-def valider(modele, X_train, y_train):
+def valider(modele, X_train, y_train, n_jobs=None):
     """
     Validation croisée en 5 parties sur le train (le test n'est jamais utilisé ici).
     Renvoie la moyenne des 3 scores : c'est ce qu'on compare entre les modèles.
+
+    n_jobs=5 entraîne les 5 parties en même temps (plus rapide pour les modèles lents).
+    Les scores sont exactement les mêmes.
     """
     plis = KFold(n_splits=5, shuffle=True, random_state=GRAINE)
     cv = cross_validate(
-        modele, X_train, y_train, cv=plis,
+        modele, X_train, y_train, cv=plis, n_jobs=n_jobs,
         scoring={"mae": "neg_mean_absolute_error", "rmse": "neg_root_mean_squared_error", "r2": "r2"},
     )
     return {
@@ -200,5 +338,17 @@ def enregistrer_score(modele, auteur, scores, parametres="", evaluation="cv"):
         **scores,
     }])
     FICHIER_SCORES.parent.mkdir(exist_ok=True)
-    ligne.to_csv(FICHIER_SCORES, mode="a", index=False, header=not FICHIER_SCORES.exists())
-    return pd.read_csv(FICHIER_SCORES).sort_values("mae")
+
+    if FICHIER_SCORES.exists():
+        tableau = pd.read_csv(FICHIER_SCORES, keep_default_na=False)
+        # Si on relance le même essai, on remplace l'ancienne ligne au lieu d'en ajouter une
+        meme = (
+            (tableau["auteur"] == auteur) & (tableau["modele"] == modele)
+            & (tableau["parametres"] == parametres) & (tableau["evaluation"] == evaluation)
+        )
+        tableau = pd.concat([tableau[~meme], ligne], ignore_index=True)
+    else:
+        tableau = ligne
+
+    tableau.to_csv(FICHIER_SCORES, index=False)
+    return tableau.sort_values("mae").reset_index(drop=True)

@@ -14,3 +14,12 @@ date,auteur,modele,parametres,evaluation,mae,rmse,r2
 2026-12-17 09:47,Yasser,Extra Trees 3,"n_estimators=64, max_depth=30, min_samples_leaf=8, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,74.82,143.86,0.5845
 2026-12-17 09:47,Yasser,Arbre limité,"max_depth=12, min_samples_leaf=10, max_features=None, random_state=42, cible=prix, base=2026-09",cv,83.47,145.51,0.5748
 2026-12-17 09:47,Yasser,Arbre libre,"max_depth=None, min_samples_leaf=1, max_features=None, random_state=42, cible=prix, base=2026-09",cv,101.62,182.53,0.3308
+2026-12-17 10:27,Akram,Linear Regression,"log du prix, variables étalées en log",cv,74.03,139.69,0.6083
+2026-12-17 10:27,Akram,Ridge,"alpha=0.01, log du prix",cv,74.04,139.69,0.6082
+2026-12-17 10:27,Akram,Lasso,"alpha=0.0003, log du prix",cv,74.28,140.17,0.6056
+2026-12-17 10:27,Akram,ElasticNet,"alpha=0.0003, l1_ratio=0.2, log du prix",cv,74.14,139.92,0.6069
+2026-12-17 10:27,Akram,KNN,"k=15, p=1, weights=distance, poids x2 taille+lieu, log du prix",cv,73.21,137.49,0.6204
+2026-12-17 11:05,Akram,Réseau de neurones (MLP),"couches=(256,128), alpha=0.1, learning_rate_init=0.0003, random_state=1, log du prix",cv,68.48,129.51,0.6632
+2026-12-17 11:05,Akram,Moyenne de 5 réseaux de neurones,"couches=(256,128), alpha=0.1, learning_rate_init=0.0003, log du prix",cv,67.31,128.11,0.6705
+2026-12-17 16:11,Akram,"Réseau de neurones + texte, équipements, photo","couches=(256,128), alpha=0.1, learning_rate_init=0.0003, log du prix",cv,63.94,121.82,0.702
+2026-12-17 16:11,Akram,"Moyenne de 5 réseaux + texte, équipements, photo","couches=(256,128), alpha=0.1, learning_rate_init=0.0003, log du prix",cv,62.42,120.13,0.7103
