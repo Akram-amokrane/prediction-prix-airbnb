@@ -23,3 +23,8 @@ date,auteur,modele,parametres,evaluation,mae,rmse,r2
 2026-12-17 11:05,Akram,Moyenne de 5 réseaux de neurones,"couches=(256,128), alpha=0.1, learning_rate_init=0.0003, log du prix",cv,67.31,128.11,0.6705
 2026-12-17 16:11,Akram,"Réseau de neurones + texte, équipements, photo","couches=(256,128), alpha=0.1, learning_rate_init=0.0003, log du prix",cv,63.94,121.82,0.702
 2026-12-17 16:11,Akram,"Moyenne de 5 réseaux + texte, équipements, photo","couches=(256,128), alpha=0.1, learning_rate_init=0.0003, log du prix",cv,62.42,120.13,0.7103
+2026-12-18,Yasser,Arbres enrichis septembre - Combinaison avec 75 % de résidus,"{""poids_residus"": 0.75, ""arbres_par_foret"": 96}",cv,62.75,134.03,0.6235
+2026-12-18,Yasser,Arbres enrichis septembre - Moyenne des forêts sur résidus,"{""poids_RF"": 0.5, ""poids_ET"": 0.5, ""ancre_ridge"": 0.75}",cv,62.79,142.14,0.5551
+2026-12-18,Yasser,Arbres enrichis septembre - ET résidus,"{""ancre_ridge"": 0.75, ""n_estimators"": 96, ""max_depth"": 24, ""min_samples_leaf"": 2, ""max_features"": 0.7}",cv,63.02,143.4,0.5449
+2026-12-18,Yasser,Arbres enrichis septembre - RF résidus,"{""ancre_ridge"": 0.75, ""n_estimators"": 96, ""max_depth"": 18, ""min_samples_leaf"": 5, ""max_features"": 0.5}",cv,63.24,141.91,0.5597
+2026-12-18,Yasser,Arbres enrichis septembre - Arbre simple,"[""Decision Tree"", true, 12, 12, 1.0, 1]",cv,71.85,132.25,0.6488

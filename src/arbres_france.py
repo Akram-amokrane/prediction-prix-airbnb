@@ -68,13 +68,15 @@ def _archive(releve, telecharger):
     return fichier
 
 
-def charger_releves_france(telecharger=False):
+def charger_releves_france(telecharger=False, avec_texte=False):
     """Réunit les observations tarifées et vérifie chaque fichier du manifeste."""
     manifeste = pd.read_csv(ROOT / "resultats/archives_airbnb.csv")
     if set(manifeste.zone) != set(ZONES) or manifeste.duplicated(["zone", "date"]).any():
         raise ValueError("Le manifeste doit couvrir chaque zone sans répétition de date.")
     colonnes = set(NUMERIQUES + BOOLEENS + CATEGORIES_NOMBREUSES
                    + ["room_type", "license", "bathrooms_text", "amenities", "id", "price"])
+    if avec_texte:
+        colonnes.update(["name", "description"])
     tableaux = []
     for releve in manifeste.itertuples(index=False):
         fichier = _archive(releve, telecharger)
@@ -93,6 +95,9 @@ def charger_releves_france(telecharger=False):
         donnees["license_type"] = type_licence(donnees.pop("license"))
         donnees["has_reviews"] = donnees.number_of_reviews.gt(0).astype("int8")
         donnees["location_mois"] = donnees.minimum_nights.ge(28).astype("int8")
+        if avec_texte:
+            donnees["texte"] = donnees.pop("name").fillna("") + " . " + donnees.pop("description").fillna("")
+            donnees["equipements"] = donnees.amenities.fillna("[]")
         donnees = ajouter_equipements(donnees).drop(columns="amenities")
         for nom in BOOLEENS:
             donnees[nom] = donnees[nom].map({"t": 1, "f": 0, True: 1, False: 0}).astype("float32")
