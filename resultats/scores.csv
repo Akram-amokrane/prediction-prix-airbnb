@@ -1,6 +1,6 @@
 date,auteur,modele,parametres,evaluation,mae,rmse,r2
-2026-12-16 17:44,Akram,Baseline : médiane globale,,cv,138.69,234.13,-0.1006
-2026-12-16 17:44,Akram,Baseline : médiane par ville,,cv,130.03,224.12,-0.0085
+2026-12-17 10:17,Akram,Baseline : médiane globale,,cv,138.69,234.13,-0.1006
+2026-12-17 10:17,Akram,Baseline : médiane par ville,,cv,130.03,224.12,-0.0085
 2026-12-17 09:46,Yasser,Arbre limité avec historique,"max_depth=12, min_samples_leaf=10, random_state=42, train=mars+juin+septembre 2026, validation=septembre, historique par id",cv_historique,81.96,144.38,0.5814
 2026-12-17 09:47,Yasser,Random Forest 5,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.4, random_state=42, cible=log1p, base=2026-09",cv,68.16,129.38,0.6639
 2026-12-17 09:47,Yasser,Random Forest 1,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,69.25,132.24,0.6489
