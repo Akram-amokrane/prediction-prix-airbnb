@@ -1,0 +1,17 @@
+zone,date,annonces,prix,colonnes,sha256,url
+bordeaux,2026-09-17,12063,7722,90,c47ee6464d2ffeaa7fb7cf517946185637bd9fdd9df42bfd0742384c634b8d1c,https://data.insideairbnb.com/france/nouvelle-aquitaine/bordeaux/2026-09-17/data/listings.csv.gz
+bordeaux,2026-06-22,12217,8413,90,269df7a9cf9ab4b6add76cfad2f90f16f9f8b0d39e542633dab2cb6ed7e35f93,https://data.insideairbnb.com/france/nouvelle-aquitaine/bordeaux/2026-06-22/data/listings.csv.gz
+bordeaux,2026-03-25,6822,6554,90,f04cd3db522a5d08ecc6cf90a175b331fb79385e104b5f79ebcbc0a0408d05f3,https://data.insideairbnb.com/france/nouvelle-aquitaine/bordeaux/2026-03-25/data/listings.csv.gz
+bordeaux,2025-12-22,12180,0,85,d56a5d4e987c866a27dcf4a9583cd22e73b98863c5ffd91bbf393054bc5f7b65,https://data.insideairbnb.com/france/nouvelle-aquitaine/bordeaux/2025-12-22/data/listings.csv.gz
+lyon,2026-09-17,9201,5069,90,13d5173fefd514521e1b42ab7f46940879fc083e9308ba8c0f407691f5e7c7f1,https://data.insideairbnb.com/france/auvergne-rhone-alpes/lyon/2026-09-17/data/listings.csv.gz
+lyon,2026-06-22,9317,5427,90,f70e6dbc415712bdfec893940479f13bbf33d296141fbb5f048a489260708165,https://data.insideairbnb.com/france/auvergne-rhone-alpes/lyon/2026-06-22/data/listings.csv.gz
+lyon,2026-03-25,4403,4230,90,6686d15236ea9c5bfbf28e6771c6ee783a47f8f6630c5d95dffcdf216872a624,https://data.insideairbnb.com/france/auvergne-rhone-alpes/lyon/2026-03-25/data/listings.csv.gz
+lyon,2025-12-22,9800,0,85,44231ddc21e4c644adf467b6237720b4d07d9f609930d10e630f0c58996f7eda,https://data.insideairbnb.com/france/auvergne-rhone-alpes/lyon/2025-12-22/data/listings.csv.gz
+paris,2026-09-16,77149,43537,90,3285e5096c1869a684d5e65eb38526f07aa16bdc41cd76686feba8a2b78bd019,https://data.insideairbnb.com/france/ile-de-france/paris/2026-09-16/data/listings.csv.gz
+paris,2026-06-16,77679,48402,90,4482b7f73788a3623c3b9da34f6046a0b6b0ef5cc1be93bc9e38afe29cd75a90,https://data.insideairbnb.com/france/ile-de-france/paris/2026-06-16/data/listings.csv.gz
+paris,2026-03-21,38075,35948,90,330b06ac7ee9f7d490ec31d972b349bc504470139fe4d958af4369ff72e3a9a9,https://data.insideairbnb.com/france/ile-de-france/paris/2026-03-21/data/listings.csv.gz
+paris,2025-12-13,82045,0,85,68dc18495ecb3418a237b01d33eb040adcff567d81615c998e005df1288de887,https://data.insideairbnb.com/france/ile-de-france/paris/2025-12-13/data/listings.csv.gz
+pays-basque,2026-09-19,11785,8358,90,593d8b64b12120575661c72f74aa5d14879af39d0e4101be78c1629bb74288dd,https://data.insideairbnb.com/france/pyr%C3%A9n%C3%A9es-atlantiques/pays-basque/2026-09-19/data/listings.csv.gz
+pays-basque,2026-06-23,12081,9600,90,75d0ca618d393cf01e2b0921defbce4e4aa749f7f23de708cac16b8acf1ba6c9,https://data.insideairbnb.com/france/pyr%C3%A9n%C3%A9es-atlantiques/pays-basque/2026-06-23/data/listings.csv.gz
+pays-basque,2026-03-26,11519,8912,90,fe180c41d65fb09515d2a93c1bbff93c997623313be1c62989d16354a33cd583,https://data.insideairbnb.com/france/pyr%C3%A9n%C3%A9es-atlantiques/pays-basque/2026-03-26/data/listings.csv.gz
+pays-basque,2025-12-25,11311,0,85,965cd60930a6b5bcb514ac6af80d115b49851aa57d7dbb14133ccce0855db815,https://data.insideairbnb.com/france/pyr%C3%A9n%C3%A9es-atlantiques/pays-basque/2025-12-25/data/listings.csv.gz

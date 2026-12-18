@@ -1,6 +1,19 @@
 date,auteur,modele,parametres,evaluation,mae,rmse,r2
 2026-12-17 10:17,Akram,Baseline : médiane globale,,cv,138.69,234.13,-0.1006
 2026-12-17 10:17,Akram,Baseline : médiane par ville,,cv,130.03,224.12,-0.0085
+2026-12-17 09:46,Yasser,Arbre limité avec historique,"max_depth=12, min_samples_leaf=10, random_state=42, train=mars+juin+septembre 2026, validation=septembre, historique par id",cv_historique,81.96,144.38,0.5814
+2026-12-17 09:47,Yasser,Random Forest 5,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.4, random_state=42, cible=log1p, base=2026-09",cv,68.16,129.38,0.6639
+2026-12-17 09:47,Yasser,Random Forest 1,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,69.25,132.24,0.6489
+2026-12-17 09:47,Yasser,Random Forest 4,"n_estimators=64, max_depth=18, min_samples_leaf=8, max_features=0.4, random_state=42, cible=log1p, base=2026-09",cv,69.38,132.57,0.6471
+2026-12-17 09:47,Yasser,Random Forest 2,"n_estimators=64, max_depth=18, min_samples_leaf=3, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,69.69,133.58,0.6417
+2026-12-17 09:47,Yasser,Extra Trees 5,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.4, random_state=42, cible=log1p, base=2026-09",cv,70.55,133.03,0.6446
+2026-12-17 09:47,Yasser,Random Forest 3,"n_estimators=64, max_depth=30, min_samples_leaf=8, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,70.95,136.61,0.6253
+2026-12-17 09:47,Yasser,Extra Trees 4,"n_estimators=64, max_depth=18, min_samples_leaf=8, max_features=0.4, random_state=42, cible=log1p, base=2026-09",cv,72.55,137.83,0.6186
+2026-12-17 09:47,Yasser,Extra Trees 1,"n_estimators=64, max_depth=18, min_samples_leaf=1, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,73.48,139.49,0.6093
+2026-12-17 09:47,Yasser,Extra Trees 2,"n_estimators=64, max_depth=18, min_samples_leaf=3, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,74.41,141.82,0.5962
+2026-12-17 09:47,Yasser,Extra Trees 3,"n_estimators=64, max_depth=30, min_samples_leaf=8, max_features=0.15, random_state=42, cible=log1p, base=2026-09",cv,74.82,143.86,0.5845
+2026-12-17 09:47,Yasser,Arbre limité,"max_depth=12, min_samples_leaf=10, max_features=None, random_state=42, cible=prix, base=2026-09",cv,83.47,145.51,0.5748
+2026-12-17 09:47,Yasser,Arbre libre,"max_depth=None, min_samples_leaf=1, max_features=None, random_state=42, cible=prix, base=2026-09",cv,101.62,182.53,0.3308
 2026-12-17 10:27,Akram,Linear Regression,"log du prix, variables étalées en log",cv,74.03,139.69,0.6083
 2026-12-17 10:27,Akram,Ridge,"alpha=0.01, log du prix",cv,74.04,139.69,0.6082
 2026-12-17 10:27,Akram,Lasso,"alpha=0.0003, log du prix",cv,74.28,140.17,0.6056
@@ -10,3 +23,8 @@ date,auteur,modele,parametres,evaluation,mae,rmse,r2
 2026-12-17 11:05,Akram,Moyenne de 5 réseaux de neurones,"couches=(256,128), alpha=0.1, learning_rate_init=0.0003, log du prix",cv,67.31,128.11,0.6705
 2026-12-17 16:11,Akram,"Réseau de neurones + texte, équipements, photo","couches=(256,128), alpha=0.1, learning_rate_init=0.0003, log du prix",cv,63.94,121.82,0.702
 2026-12-17 16:11,Akram,"Moyenne de 5 réseaux + texte, équipements, photo","couches=(256,128), alpha=0.1, learning_rate_init=0.0003, log du prix",cv,62.42,120.13,0.7103
+2026-12-18,Yasser,Arbres enrichis septembre - Combinaison avec 75 % de résidus,"{""poids_residus"": 0.75, ""arbres_par_foret"": 96}",cv,62.75,134.03,0.6235
+2026-12-18,Yasser,Arbres enrichis septembre - Moyenne des forêts sur résidus,"{""poids_RF"": 0.5, ""poids_ET"": 0.5, ""ancre_ridge"": 0.75}",cv,62.79,142.14,0.5551
+2026-12-18,Yasser,Arbres enrichis septembre - ET résidus,"{""ancre_ridge"": 0.75, ""n_estimators"": 96, ""max_depth"": 24, ""min_samples_leaf"": 2, ""max_features"": 0.7}",cv,63.02,143.4,0.5449
+2026-12-18,Yasser,Arbres enrichis septembre - RF résidus,"{""ancre_ridge"": 0.75, ""n_estimators"": 96, ""max_depth"": 18, ""min_samples_leaf"": 5, ""max_features"": 0.5}",cv,63.24,141.91,0.5597
+2026-12-18,Yasser,Arbres enrichis septembre - Arbre simple,"[""Decision Tree"", true, 12, 12, 1.0, 1]",cv,71.85,132.25,0.6488

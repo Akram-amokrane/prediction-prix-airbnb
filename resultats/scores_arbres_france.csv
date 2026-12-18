@@ -1,0 +1,5 @@
+modele,mae,rmse,r2,n_observations,n_logements,evaluation,parametres
+Random Forest,86.87,577.13,0.2419,30856,13992,"Validation France tous relevés tarifés, groupée par logement","{""max_depth"": 18, ""min_samples_leaf"": 4, ""max_features"": 0.55, ""log"": true, ""encodage"": true, ""random_state"": 42, ""n_estimators"": 48}"
+Extra Trees,89.03,581.12,0.2313,30856,13992,"Validation France tous relevés tarifés, groupée par logement","{""max_depth"": 28, ""min_samples_leaf"": 4, ""max_features"": 0.55, ""log"": true, ""encodage"": true, ""random_state"": 42, ""n_estimators"": 48}"
+Decision Tree,101.46,588.7,0.2111,30856,13992,"Validation France tous relevés tarifés, groupée par logement","{""max_depth"": 12, ""min_samples_leaf"": 25, ""max_features"": 1.0, ""log"": true, ""encodage"": true, ""random_state"": 42}"
+Médiane par zone,161.59,665.96,-0.0095,30856,13992,"Validation France tous relevés tarifés, groupée par logement",Médianes du train
