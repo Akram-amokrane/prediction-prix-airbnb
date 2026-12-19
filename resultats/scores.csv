@@ -28,3 +28,11 @@ date,auteur,modele,parametres,evaluation,mae,rmse,r2
 2026-12-18,Yasser,Arbres enrichis septembre - ET résidus,"{""ancre_ridge"": 0.75, ""n_estimators"": 96, ""max_depth"": 24, ""min_samples_leaf"": 2, ""max_features"": 0.7}",cv,63.02,143.4,0.5449
 2026-12-18,Yasser,Arbres enrichis septembre - RF résidus,"{""ancre_ridge"": 0.75, ""n_estimators"": 96, ""max_depth"": 18, ""min_samples_leaf"": 5, ""max_features"": 0.5}",cv,63.24,141.91,0.5597
 2026-12-18,Yasser,Arbres enrichis septembre - Arbre simple,"[""Decision Tree"", true, 12, 12, 1.0, 1]",cv,71.85,132.25,0.6488
+2026-12-19 20:44,Mohamed,HistGradientBoosting (par défaut),"réglages par défaut, log du prix, photo + équipements",cv,63.57,120.93,0.7064
+2026-12-19 20:44,Mohamed,XGBoost (par défaut),"réglages par défaut, log du prix, photo + équipements",cv,63.37,119.65,0.7124
+2026-12-19 20:44,Mohamed,LightGBM (par défaut),"réglages par défaut, log du prix, photo + équipements",cv,63.38,120.7,0.7075
+2026-12-19 20:44,Mohamed,CatBoost (par défaut),"réglages par défaut, log du prix, photo + équipements",cv,60.07,115.2,0.7335
+2026-12-19 20:44,Mohamed,XGBoost réglé (Optuna),"{'max_depth': 7, 'min_child_weight': 4, 'subsample': 0.736, 'colsample_bytree': 0.709, 'reg_lambda': 6.977}, arbres=3262, Optuna + early stopping, log du prix, photo + équipements",cv,59.01,112.85,0.7443
+2026-12-19 20:44,Mohamed,LightGBM réglé (Optuna),"{'num_leaves': 24, 'min_child_samples': 11, 'subsample': 0.908, 'colsample_bytree': 0.776, 'reg_lambda': 10.88}, arbres=5877, Optuna + early stopping, log du prix, photo + équipements",cv,59.02,112.79,0.7445
+2026-12-19 20:44,Mohamed,CatBoost réglé (Optuna),"{'depth': 7, 'l2_leaf_reg': 14.448, 'rsm': 0.44, 'bagging_temperature': 0.514}, arbres=5295, Optuna + early stopping, log du prix, photo + équipements",cv,58.62,112.29,0.7468
+2026-12-19 20:44,Mohamed,Moyenne XGBoost + LightGBM + CatBoost réglés,"moyenne simple des 3 modèles réglés par Optuna, photo + équipements",cv,58.39,111.94,0.7484
