@@ -1,0 +1,14 @@
+modele,auteur,famille,mae_cv,mae_test,rmse_test,r2_test,erreur_mediane_test,mae_test_sans_extremes,rmse_test_sans_extremes,r2_test_sans_extremes
+CatBoost,Mohamed,Boosting,58.62,93.62,775.35,0.1135,28.88,58.94,115.48,0.7298
+Moyenne des 3 boostings,Mohamed,Boosting,58.39,93.62,775.84,0.1124,28.96,58.78,114.99,0.7321
+XGBoost,Mohamed,Boosting,59.01,94.27,776.58,0.1107,29.34,59.28,115.57,0.7294
+LightGBM,Mohamed,Boosting,59.02,94.29,775.92,0.1122,29.42,59.47,115.73,0.7286
+5 réseaux enrichis,Akram,Réseau de neurones,62.42,97.49,777.25,0.1092,30.18,62.86,123.61,0.6904
+Forêts enrichies,Yasser,Arbres,62.75,97.93,777.64,0.1083,31.17,62.71,122.56,0.6957
+Réseau de neurones,Akram,Réseau de neurones,68.48,104.59,780.83,0.1009,34.95,69.13,131.53,0.6494
+Random Forest,Yasser,Arbres,68.16,105.19,784.99,0.0913,35.18,68.61,131.56,0.6493
+Régression linéaire,Akram,Linéaire,74.03,110.61,784.91,0.0915,39.08,74.88,142.24,0.5901
+Ridge,Akram,Linéaire,74.04,110.61,784.91,0.0915,39.06,74.88,142.24,0.5901
+KNN,Akram,Voisins,73.21,110.8,791.25,0.0768,37.27,73.59,139.03,0.6083
+Arbre de décision,Yasser,Arbres,83.47,119.74,782.75,0.0965,44.73,84.03,149.2,0.549
+Médiane par ville,Akram,Référence,130.03,171.73,826.89,-0.0083,75.16,130.82,223.48,-0.0119

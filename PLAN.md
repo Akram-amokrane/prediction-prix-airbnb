@@ -86,19 +86,19 @@
 - [x] `src/commun.py` : `charger_donnees()`, `decouper()`, `evaluer()`, `enregistrer_score()`, et les fonctions de création de variables (l'app les réutilisera en phase 4)
 - [x] Baseline : prix médian par ville, premier score dans `scores.csv` (le score minimum à battre)
 - [x] Mettre à jour le README (section Données : les 4 villes)
-- [ ] Fusionner dans `main` et **prévenir l'équipe**
+- [x] Fusionner dans `main` et **prévenir l'équipe**
 
 **En attendant**, Yasser et Mohamed préparent leur partie (voir ci-dessous) sans toucher aux données.
 
 ### Phase 2 — Modèles en parallèle
 
 #### Akram — Modèles linéaires + réseaux de neurones
-- [ ] `03_modeles_lineaires.ipynb` : Linear Regression, Ridge, Lasso, ElasticNet, KNN, en comparant prix brut et log du prix
-- [ ] `06_reseaux_neurones.ipynb` : réseau de neurones `MLPRegressor` sur données standardisées
-  - [ ] régler le nombre de couches et de neurones, la régularisation (`alpha`) et le taux d'apprentissage
-  - [ ] arrêt anticipé (`early_stopping`) pour éviter le sur-apprentissage
-  - [ ] (Bonus) réseau PyTorch avec des *embeddings* pour les 236 quartiers
-- [ ] (Bonus, si le temps le permet) Variables tirées du texte : longueur de la description, mots-clés (« luxe », « vue », « terrasse »…). Une **seule** mise à jour des données, annoncée à l'équipe avant la phase 3 ; chacun relance alors son meilleur modèle.
+- [x] `03_modeles_lineaires.ipynb` : Linear Regression, Ridge, Lasso, ElasticNet, KNN, en comparant prix brut et log du prix
+- [x] `06_reseaux_neurones.ipynb` : réseau de neurones `MLPRegressor` sur données standardisées
+  - [x] régler le nombre de couches et de neurones, la régularisation (`alpha`) et le taux d'apprentissage
+  - [x] arrêt anticipé (`early_stopping`) pour éviter le sur-apprentissage
+  - [x] (Bonus) réseau PyTorch avec des *embeddings* pour les 236 quartiers
+- [x] (Bonus, si le temps le permet) Variables tirées du texte : longueur de la description, mots-clés (« luxe », « vue », « terrasse »…). Une **seule** mise à jour des données, annoncée à l'équipe avant la phase 3 ; chacun relance alors son meilleur modèle.
 
 #### Yasser — Modèles à base d'arbres
 - *En attendant la phase 1* : se documenter sur les arbres de décision, Random Forest et Extra Trees, et préparer la structure de `04_arbres.ipynb`
