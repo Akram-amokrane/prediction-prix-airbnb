@@ -20,3 +20,6 @@ data/processed/*
 
 # Le modèle (models/) est VERSIONNÉ volontairement : l'app doit pouvoir tourner
 # sans réentraîner. Vérifiez juste qu'il reste sous 100 Mo.
+
+# Fichiers créés par CatBoost pendant l'entraînement
+catboost_info/

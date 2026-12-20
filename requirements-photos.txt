@@ -1,5 +1,6 @@
 # Seulement pour RECRÉER le fichier des photos (python -m src.photos ...).
 # Pas nécessaire pour utiliser les photos dans un modèle.
+# Nécessaire aussi pour envoyer une photo dans l'application (page « Estimer un prix »).
 torch==2.15.0
 open_clip_torch==4.3.0
 pillow
