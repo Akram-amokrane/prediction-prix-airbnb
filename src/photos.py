@@ -131,5 +131,38 @@ def reduire(lignes=None, complet=None):
           f"({FICHIER_PHOTOS.stat().st_size / 1e6:.0f} Mo) | variance gardée : {acp.explained_variance_ratio_.sum():.0%}")
 
 
+_CLIP = {}   # CLIP est long à charger : on le garde en mémoire après le premier appel
+
+
+def encoder_une_photo(image):
+    """
+    Pour l'application : transforme UNE photo en 128 nombres, exactement comme les photos
+    des annonces (CLIP -> 512 nombres -> ACP enregistrée dans models/acp_photos.joblib).
+
+    image : un fichier ou une image PIL. Renvoie un tableau de 128 nombres.
+    """
+    import joblib
+    import open_clip
+    import torch
+    from PIL import Image
+
+    if not _CLIP:
+        modele, _, preparer = open_clip.create_model_and_transforms("ViT-B-32", pretrained="openai")
+        _CLIP.update(modele=modele.eval(), preparer=preparer, acp=joblib.load(FICHIER_ACP))
+    if not isinstance(image, Image.Image):
+        image = Image.open(image)
+    with torch.no_grad():
+        sortie = _CLIP["modele"].encode_image(_CLIP["preparer"](image.convert("RGB")).unsqueeze(0))
+        sortie = sortie / sortie.norm(dim=-1, keepdim=True)
+    return _CLIP["acp"].transform(sortie.numpy())[0].astype("float32")
+
+
+def une(fichier):
+    """Pour l'application : affiche les 128 nombres de la photo `fichier` (python -m src.photos une photo.jpg)."""
+    import json
+
+    print(json.dumps(encoder_une_photo(fichier).tolist()))
+
+
 if __name__ == "__main__":
-    {"telecharger": telecharger, "encoder": encoder, "reduire": reduire}[sys.argv[1]]()
+    {"telecharger": telecharger, "encoder": encoder, "reduire": reduire, "une": une}[sys.argv[1]](*sys.argv[2:])

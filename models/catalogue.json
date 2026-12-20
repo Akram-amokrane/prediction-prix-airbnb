@@ -1,0 +1,332 @@
+{
+  "mediane_ville": {
+    "cle": "mediane_ville",
+    "nom": "Médiane par ville",
+    "auteur": "Akram",
+    "famille": "Référence",
+    "donnees": [
+      "ville"
+    ],
+    "resume": "Répond toujours le prix médian de la ville. C'est le score à battre.",
+    "reglages": "aucun",
+    "cv": {
+      "mae": 130.03,
+      "rmse": 224.12,
+      "r2": -0.0085
+    },
+    "ligne_scores": "Baseline : médiane par ville",
+    "duree_s": 0.0,
+    "fichiers": [
+      "mediane_ville.joblib"
+    ],
+    "taille_mo": 0.0,
+    "entraine_le": "2026-12-20 09:12",
+    "annonces": 50715
+  },
+  "regression_lineaire": {
+    "cle": "regression_lineaire",
+    "nom": "Régression linéaire",
+    "auteur": "Akram",
+    "famille": "Linéaire",
+    "donnees": [
+      "45 variables"
+    ],
+    "resume": "Chaque variable ajoute ou retire toujours le même pourcentage au prix.",
+    "reglages": "log du prix, variables étalées en log",
+    "cv": {
+      "mae": 74.03,
+      "rmse": 139.69,
+      "r2": 0.6083
+    },
+    "ligne_scores": "Linear Regression",
+    "duree_s": 0.4,
+    "fichiers": [
+      "regression_lineaire.joblib"
+    ],
+    "taille_mo": 0.0,
+    "entraine_le": "2026-12-20 09:12",
+    "annonces": 50715
+  },
+  "ridge": {
+    "cle": "ridge",
+    "nom": "Ridge",
+    "auteur": "Akram",
+    "famille": "Linéaire",
+    "donnees": [
+      "45 variables"
+    ],
+    "resume": "Une régression linéaire avec un frein sur les coefficients trop grands.",
+    "reglages": "alpha = 0,01, log du prix",
+    "cv": {
+      "mae": 74.04,
+      "rmse": 139.69,
+      "r2": 0.6082
+    },
+    "ligne_scores": "Ridge",
+    "duree_s": 0.2,
+    "fichiers": [
+      "ridge.joblib"
+    ],
+    "taille_mo": 0.0,
+    "entraine_le": "2026-12-20 09:12",
+    "annonces": 50715
+  },
+  "knn": {
+    "cle": "knn",
+    "nom": "KNN",
+    "auteur": "Akram",
+    "famille": "Voisins",
+    "donnees": [
+      "45 variables"
+    ],
+    "resume": "Fait la moyenne des prix des 15 annonces qui ressemblent le plus.",
+    "reglages": "15 voisins, distance de Manhattan, poids ×2 sur la taille et le lieu",
+    "cv": {
+      "mae": 73.21,
+      "rmse": 137.49,
+      "r2": 0.6204
+    },
+    "ligne_scores": "KNN",
+    "duree_s": 0.1,
+    "fichiers": [
+      "knn.joblib"
+    ],
+    "taille_mo": 8.6,
+    "entraine_le": "2026-12-20 09:12",
+    "annonces": 50715
+  },
+  "reseau": {
+    "cle": "reseau",
+    "nom": "Réseau de neurones",
+    "auteur": "Akram",
+    "famille": "Réseau de neurones",
+    "donnees": [
+      "45 variables"
+    ],
+    "resume": "Deux couches de 256 et 128 neurones qui croisent les variables entre elles.",
+    "reglages": "couches (256, 128), alpha = 0,1, taux 0,0003, arrêt anticipé",
+    "cv": {
+      "mae": 68.48,
+      "rmse": 129.51,
+      "r2": 0.6632
+    },
+    "ligne_scores": "Réseau de neurones (MLP)",
+    "duree_s": 5.6,
+    "fichiers": [
+      "reseau.joblib"
+    ],
+    "taille_mo": 0.9,
+    "entraine_le": "2026-12-20 09:15",
+    "annonces": 50715
+  },
+  "reseaux_enrichis": {
+    "cle": "reseaux_enrichis",
+    "nom": "5 réseaux enrichis",
+    "auteur": "Akram",
+    "famille": "Réseau de neurones",
+    "donnees": [
+      "45 variables",
+      "texte",
+      "équipements",
+      "photo"
+    ],
+    "resume": "La moyenne de 5 réseaux qui lisent aussi le texte, les équipements et la photo.",
+    "reglages": "5 × couches (256, 128), 3 452 colonnes en entrée",
+    "cv": {
+      "mae": 62.42,
+      "rmse": 120.13,
+      "r2": 0.7103
+    },
+    "ligne_scores": "Moyenne de 5 réseaux + texte, équipements, photo",
+    "duree_s": 115.8,
+    "fichiers": [
+      "reseaux_enrichis.joblib"
+    ],
+    "taille_mo": 35.4,
+    "entraine_le": "2026-12-20 09:17",
+    "annonces": 50715
+  },
+  "arbre": {
+    "cle": "arbre",
+    "nom": "Arbre de décision",
+    "auteur": "Yasser",
+    "famille": "Arbres",
+    "donnees": [
+      "45 variables"
+    ],
+    "resume": "Une suite de questions, puis le prix moyen des annonces de la feuille.",
+    "reglages": "profondeur 12, au moins 10 annonces par feuille",
+    "cv": {
+      "mae": 83.47,
+      "rmse": 145.51,
+      "r2": 0.5748
+    },
+    "ligne_scores": "Arbre limité",
+    "duree_s": 0.7,
+    "fichiers": [
+      "arbre.joblib"
+    ],
+    "taille_mo": 0.1,
+    "entraine_le": "2026-12-20 09:17",
+    "annonces": 50715
+  },
+  "random_forest": {
+    "cle": "random_forest",
+    "nom": "Random Forest",
+    "auteur": "Yasser",
+    "famille": "Arbres",
+    "donnees": [
+      "45 variables"
+    ],
+    "resume": "64 arbres entraînés sur des tirages différents, puis la moyenne.",
+    "reglages": "64 arbres, profondeur 18, 40 % des colonnes par séparation, log du prix",
+    "cv": {
+      "mae": 68.16,
+      "rmse": 129.38,
+      "r2": 0.6639
+    },
+    "ligne_scores": "Random Forest 5",
+    "duree_s": 2.3,
+    "fichiers": [
+      "random_forest.joblib"
+    ],
+    "taille_mo": 33.6,
+    "entraine_le": "2026-12-20 09:17",
+    "annonces": 50715
+  },
+  "forets_enrichies": {
+    "cle": "forets_enrichies",
+    "nom": "Forêts enrichies",
+    "auteur": "Yasser",
+    "famille": "Arbres",
+    "donnees": [
+      "45 variables",
+      "prix des voisins",
+      "texte",
+      "équipements",
+      "photo"
+    ],
+    "resume": "Des forêts qui reçoivent en plus le prix des voisins et deux indices Ridge.",
+    "reglages": "25 % Extra Trees direct + 75 % forêts sur les résidus, 96 arbres par forêt",
+    "cv": {
+      "mae": 62.75,
+      "rmse": 134.03,
+      "r2": 0.6235
+    },
+    "ligne_scores": "Arbres enrichis septembre - Combinaison avec 75 % de résidus",
+    "duree_s": 20.2,
+    "fichiers": [
+      "forets_enrichies.joblib",
+      "forets_enrichies_2.joblib"
+    ],
+    "taille_mo": 154.5,
+    "entraine_le": "2026-12-20 09:18",
+    "annonces": 50715
+  },
+  "xgboost": {
+    "cle": "xgboost",
+    "nom": "XGBoost",
+    "auteur": "Mohamed",
+    "famille": "Boosting",
+    "donnees": [
+      "45 variables",
+      "équipements",
+      "photo"
+    ],
+    "resume": "Des arbres construits l'un après l'autre, chacun corrige les précédents.",
+    "reglages": "3 262 arbres, profondeur 7, taux 0,025, réglé avec Optuna",
+    "cv": {
+      "mae": 59.01,
+      "rmse": 112.85,
+      "r2": 0.7443
+    },
+    "ligne_scores": "XGBoost réglé (Optuna)",
+    "duree_s": 13.7,
+    "fichiers": [
+      "xgboost.joblib"
+    ],
+    "taille_mo": 8.6,
+    "entraine_le": "2026-12-20 09:18",
+    "annonces": 50715
+  },
+  "lightgbm": {
+    "cle": "lightgbm",
+    "nom": "LightGBM",
+    "auteur": "Mohamed",
+    "famille": "Boosting",
+    "donnees": [
+      "45 variables",
+      "équipements",
+      "photo"
+    ],
+    "resume": "Du boosting qui fait pousser ses arbres feuille par feuille.",
+    "reglages": "5 877 arbres, 24 feuilles, taux 0,025, réglé avec Optuna",
+    "cv": {
+      "mae": 59.02,
+      "rmse": 112.79,
+      "r2": 0.7445
+    },
+    "ligne_scores": "LightGBM réglé (Optuna)",
+    "duree_s": 11.1,
+    "fichiers": [
+      "lightgbm.joblib"
+    ],
+    "taille_mo": 4.9,
+    "entraine_le": "2026-12-20 09:18",
+    "annonces": 50715
+  },
+  "catboost": {
+    "cle": "catboost",
+    "nom": "CatBoost",
+    "auteur": "Mohamed",
+    "famille": "Boosting",
+    "donnees": [
+      "45 variables",
+      "équipements",
+      "photo"
+    ],
+    "resume": "Du boosting avec des arbres symétriques, le meilleur modèle seul.",
+    "reglages": "5 295 arbres, profondeur 7, taux 0,05, réglé avec Optuna",
+    "cv": {
+      "mae": 58.62,
+      "rmse": 112.29,
+      "r2": 0.7468
+    },
+    "ligne_scores": "CatBoost réglé (Optuna)",
+    "duree_s": 42.2,
+    "fichiers": [
+      "catboost.joblib"
+    ],
+    "taille_mo": 5.0,
+    "entraine_le": "2026-12-20 09:19",
+    "annonces": 50715
+  },
+  "moyenne_boosting": {
+    "cle": "moyenne_boosting",
+    "nom": "Moyenne des 3 boostings",
+    "auteur": "Mohamed",
+    "famille": "Boosting",
+    "donnees": [
+      "45 variables",
+      "équipements",
+      "photo"
+    ],
+    "resume": "La moyenne de XGBoost, LightGBM et CatBoost : leurs erreurs se compensent un peu.",
+    "reglages": "moyenne simple des 3 modèles réglés",
+    "cv": {
+      "mae": 58.39,
+      "rmse": 111.94,
+      "r2": 0.7484
+    },
+    "ligne_scores": "Moyenne XGBoost + LightGBM + CatBoost réglés",
+    "composants": [
+      "xgboost",
+      "lightgbm",
+      "catboost"
+    ],
+    "taille_mo": 0.0,
+    "duree_s": 0.0,
+    "entraine_le": "2026-12-20 09:19",
+    "annonces": 50715
+  }
+}

@@ -74,11 +74,29 @@ enregistrer_score("Nom du modèle", "Prénom", scores, parametres="...")
 
 Le notebook `03_modeles_lineaires.ipynb` montre un exemple complet. Le jeu de test (`X_test`, `y_test`) ne sert qu'à la fin du projet.
 
+## Les modèles enregistrés et l'application
+
+Les 12 modèles entraînés de l'équipe sont dans `models/` (un fichier `.joblib` par modèle, deux pour les forêts enrichies, trop lourdes pour un seul fichier). `models/catalogue.json` contient la fiche de chaque modèle : scores de validation croisée, réglages, taille, durée d'entraînement. Un 13e modèle, la moyenne des 3 boostings, n'a pas de fichier : il se calcule à partir des trois autres.
+
+Les modèles sont définis dans `src/modeles.py`, avec les réglages retenus dans les notebooks. Pour les réentraîner et les réenregistrer (environ 5 minutes) :
+
+```bash
+python -m src.entrainer
+```
+
 Lancer l'application depuis la racine du projet :
 
 ```bash
 streamlit run app/app.py
 ```
+
+L'application a deux pages, dans le menu de gauche :
+
+- **Tableau de bord** : le classement des modèles, du meilleur au moins bon, et la fiche de chacun.
+- **Estimer un prix** : on décrit un logement et les modèles estiment son prix.
+  On peut ajouter la photo du logement : elle passe dans CLIP, puis dans le classifieur d'images, comme les photos des annonces. Il faut pour cela installer CLIP en plus : `pip install -r requirements-photos.txt`. Sans photo, le score photo moyen est utilisé.
+
+Le thème (couleurs, menu) est dans `.streamlit/config.toml`.
 
 ## Livrables
 
